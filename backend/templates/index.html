@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Pro | Entry</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        
+        body {
+            background: #020617; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center; padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Animated Background Shapes */
+        .blob {
+            position: absolute; width: 300px; height: 300px;
+            background: rgba(16, 185, 129, 0.2);
+            filter: blur(80px); border-radius: 50%; z-index: -1;
+            animation: move 10s infinite alternate;
+        }
+
+        @keyframes move { from { transform: translate(-50px, -50px); } to { transform: translate(50px, 50px); } }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 32px;
+            padding: 40px; width: 100%; max-width: 480px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Progress Bar */
+        .step-loader { width: 100%; height: 4px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        .progress { width: 30%; height: 100%; background: #10b981; transition: 0.5s; }
+
+        h1 { color: #f8fafc; font-size: 2.2rem; margin-bottom: 10px; text-align: center; }
+        nav { display: flex; gap: 10px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 16px; margin-bottom: 30px; }
+        nav a { flex: 1; text-decoration: none; color: #94a3b8; font-weight: 600; padding: 12px; border-radius: 12px; text-align: center; transition: 0.3s; }
+        nav a.active { background: #10b981; color: white; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #10b981; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; }
+        
+        input {
+            width: 100%; padding: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px; color: white; font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+
+        .btn-save {
+            width: 100%; padding: 18px; background: #10b981; color: white; border: none;
+            border-radius: 16px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .btn-save:hover { transform: scale(1.02); background: #059669; }
+    </style>
+</head>
+<body>
+    <div class="blob"></div>
+    <div class="main-card">
+        <div class="step-loader"><div class="progress" id="progressBar"></div></div>
+        <h1>💰 Finance Pro</h1>
+        <nav>
+            <a href="/" class="active">Log</a>
+            <a href="/dashboard">Analytics</a>
+        </nav>
+        <form action="/add" method="POST">
+            <div class="form-group"><label>Amount</label><input type="number" step="0.01" name="amount" oninput="updateProgress(50)" required></div>
+            <div class="form-group"><label>Currency</label><input list="currencies" name="currency" oninput="updateProgress(75)" required>
+                <datalist id="currencies"><option value="INR"><option value="USD"><option value="EUR"></datalist>
+            </div>
+            <div class="form-group"><label>Category</label><input type="text" name="category" oninput="updateProgress(100)" required></div>
+            <div class="form-group"><label>Date</label><input type="date" name="date" id="datePicker" required></div>
+            <button type="submit" class="btn-save">Confirm Entry</button>
+        </form>
+    </div>
+    <script>
+        function updateProgress(val) { document.getElementById('progressBar').style.width = val + '%'; }
+        document.getElementById('datePicker').value = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
